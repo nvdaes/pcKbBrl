@@ -307,6 +307,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._dot = VKCODES_TO_DOTS.get(vkCode)
 		else:
 			if vkCode in self._cancelCodes:
+				self._trappedKeys.clear()
 				self._gesture = None
 				return False
 			if vkCode in Dot(1).getDotCodes():
@@ -351,7 +352,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self._trappedKeys.clear()
 			elif config.conf["pcKbBrl"]["timeout"]:
 				timeout = config.conf["pcKbBrl"]["timeout"]
-				core.callLater(timeout, self.sendDots)
+				core.callLater(timeout, self.sendDots, self._gesture)
 		if not self._oneHandMode or self._gesture.space:
 			self._trappedKeys.discard(vkCode)
 		if not self._trappedKeys:
@@ -365,10 +366,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				braille.input.inputHandler.speakDots(self._dot)
 		return False
 
-	def sendDots(self):
+	def sendDots(self, gesture):
+		if gesture is not self._gesture:
+			return
 		self._trappedKeys.clear()
 		try:
-			inputCore.manager.executeGesture(self._gesture)
+			inputCore.manager.executeGesture(gesture)
 		except (inputCore.NoInputGestureAction, IndexError, AttributeError):
 			pass
 		self._gesture = None
