@@ -26,9 +26,7 @@ addon_info = AddonInfo(
 	# Brief changelog for this version
 	addon_changelog=_(
 # Translators: what's new content for the add-on version to be shown in the add-on store
-"""* Restored Kannada cti input table.
-* Updated deprecated symbols in source code.
-* In one hand mode, a timeout for the previous character no longer sends the next one too soon.
+"""* In one hand mode, a timeout for the previous character no longer sends the next one too soon.
 * Updates to translations.""",
 	),
 	# Author(s)
